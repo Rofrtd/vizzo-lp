@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  // The full site is parked on the redesign-au branch; send old locale URLs home.
+  async redirects() {
+    return [
+      { source: "/:locale(en|pt)", destination: "/", permanent: false },
+      { source: "/:locale(en|pt)/:path*", destination: "/", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

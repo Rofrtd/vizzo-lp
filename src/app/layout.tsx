@@ -1,21 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
-import {
-  Geist,
-  Geist_Mono,
-  Special_Gothic_Condensed_One,
-} from "next/font/google";
+import { Geist, Special_Gothic_Condensed_One } from "next/font/google";
 import "./globals.css";
-import { SITE, isLocale } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -34,7 +23,7 @@ export const metadata: Metadata = {
     template: `%s · ${SITE.shortName}`,
   },
   description:
-    "Branding, websites, lead generation and AI automation for businesses that want to look — and book — premium.",
+    "Vizzo Digital is a content, brand and growth studio in Sydney. Our new website is on the way.",
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
@@ -70,19 +59,12 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const h = await headers();
-  const localeHeader = h.get("x-vz-locale") ?? SITE.defaultLocale;
-  const locale = isLocale(localeHeader) ? localeHeader : SITE.defaultLocale;
-  const lang = locale === "pt" ? "pt-BR" : "en-AU";
-
   return (
-    <html lang={lang} suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${display.variable} antialiased`}
-      >
+    <html lang="en-AU">
+      <body className={`${geistSans.variable} ${display.variable} antialiased`}>
         {children}
       </body>
     </html>
