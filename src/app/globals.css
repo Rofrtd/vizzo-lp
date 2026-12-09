@@ -1,28 +1,284 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --vz-primary: #e42eff;
+  --vz-secondary: #b61ecc;
+  --vz-violet: #7a3bff;
+  --vz-cyan: #2bd8ff;
+  --vz-ink: #f4f4f5;
+  --vz-ink-2: #a1a1aa;
+  --vz-ink-3: #6b6b75;
+  --vz-bg: #07060c;
+  --vz-bg-2: #0c0a16;
+  --vz-line: rgba(255, 255, 255, 0.08);
+  --vz-line-strong: rgba(255, 255, 255, 0.16);
+  --vz-glass: rgba(255, 255, 255, 0.04);
+  --vz-glass-2: rgba(255, 255, 255, 0.06);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-vz-primary: var(--vz-primary);
+  --color-vz-secondary: var(--vz-secondary);
+  --color-vz-violet: var(--vz-violet);
+  --color-vz-cyan: var(--vz-cyan);
+  --color-vz-ink: var(--vz-ink);
+  --color-vz-bg: var(--vz-bg);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+  background: var(--vz-bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--vz-bg);
+  color: var(--vz-ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  position: relative;
+  overflow-x: hidden;
 }
 
-@import url("https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&display=swap");
+/* Persistent grain texture on body — adds analog film feel under glass */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.9'/></svg>");
+}
+
+.font-display {
+  font-family: var(--font-display), "Special Gothic Condensed One", ui-serif, serif;
+  letter-spacing: -0.025em;
+}
+
+/* ============ GLASS PRIMITIVES ============ */
+
+.vz-glass {
+  background: var(--vz-glass);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--vz-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 1px 80px -20px rgba(228, 46, 255, 0.12);
+}
+
+.vz-glass-strong {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.03)
+  );
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid var(--vz-line-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 30px rgba(228, 46, 255, 0.04),
+    0 30px 80px -30px rgba(0, 0, 0, 0.6);
+}
+
+.vz-glass-card {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--vz-line);
+  border-radius: 28px;
+  overflow: hidden;
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s,
+    box-shadow 0.6s;
+}
+.vz-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12),
+    transparent 35%,
+    transparent 65%,
+    rgba(228, 46, 255, 0.18)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.6;
+}
+.vz-glass-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(228, 46, 255, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 30px 80px -30px rgba(228, 46, 255, 0.35),
+    0 0 60px -20px rgba(228, 46, 255, 0.25);
+}
+
+.vz-glass-chip {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--vz-line);
+}
+
+.vz-divider-glow {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(228, 46, 255, 0.4),
+    transparent
+  );
+}
+
+/* ============ ANIMATED BACKGROUND ORBS ============ */
+
+.vz-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+@keyframes vz-float-1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.6; }
+  50%      { transform: translate3d(40px, -30px, 0) scale(1.15); opacity: 0.85; }
+}
+@keyframes vz-float-2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.5; }
+  50%      { transform: translate3d(-60px, 40px, 0) scale(0.92); opacity: 0.8; }
+}
+@keyframes vz-float-3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); opacity: 0.4; }
+  50%      { transform: translate3d(30px, 50px, 0) scale(1); opacity: 0.65; }
+}
+
+.vz-orb-1 { animation: vz-float-1 16s ease-in-out infinite; }
+.vz-orb-2 { animation: vz-float-2 22s ease-in-out infinite; }
+.vz-orb-3 { animation: vz-float-3 19s ease-in-out infinite; }
+
+/* ============ REVEAL / FADE-IN ============ */
+
+@keyframes vz-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.vz-fade-up {
+  animation: vz-fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.vz-stagger-1 { animation-delay: 0.08s; }
+.vz-stagger-2 { animation-delay: 0.22s; }
+.vz-stagger-3 { animation-delay: 0.36s; }
+.vz-stagger-4 { animation-delay: 0.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vz-fade-up,
+  .vz-marquee-track,
+  .vz-orb-1,
+  .vz-orb-2,
+  .vz-orb-3 {
+    animation: none !important;
+  }
+}
+
+/* ============ MARQUEE ============ */
+
+@keyframes vz-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.vz-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.vz-marquee-track {
+  display: flex;
+  gap: 4rem;
+  width: max-content;
+  animation: vz-marquee 36s linear infinite;
+  will-change: transform;
+}
+.vz-marquee:hover .vz-marquee-track { animation-play-state: paused; }
+
+/* ============ SHIMMER ============ */
+
+@keyframes vz-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.vz-shimmer-text {
+  background: linear-gradient(
+    90deg,
+    var(--vz-ink) 0%,
+    var(--vz-ink) 40%,
+    var(--vz-primary) 50%,
+    var(--vz-ink) 60%,
+    var(--vz-ink) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vz-shimmer 6s linear infinite;
+}
+
+/* ============ SELECTION / FOCUS ============ */
+
+::selection {
+  background: var(--vz-primary);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--vz-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Thin neon scrollbar accent on overflow elements */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(228,46,255,0.35), rgba(122,59,255,0.25));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(228,46,255,0.6), rgba(122,59,255,0.4));
+}
