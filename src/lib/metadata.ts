@@ -31,8 +31,13 @@ export function buildMetadata(opts: BuildMetadataOpts): Metadata {
   }
   languages["x-default"] = absoluteUrl(localePath(SITE.defaultLocale, path));
 
+  // Titles that already name the brand skip the root " · Vizzo" template,
+  // so they don't render as "… — Vizzo · Vizzo".
+  const brandRe = new RegExp(`\\b${SITE.shortName}\\b`);
+  const pageTitle = brandRe.test(title) ? { absolute: title } : title;
+
   return {
-    title,
+    title: pageTitle,
     description,
     alternates: {
       canonical,
