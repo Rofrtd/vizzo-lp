@@ -1,10 +1,22 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { SITE } from "@/lib/site";
+import { FAQS } from "@/content/home";
+import { SITE, absoluteUrl } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { Topbar } from "@/components/Topbar";
+import { Hero } from "@/components/Hero";
+import { Clients } from "@/components/Clients";
+import { Problem } from "@/components/Problem";
+import { Services } from "@/components/Services";
+import { Work } from "@/components/Work";
+import { Process } from "@/components/Process";
+import { Why } from "@/components/Why";
+import { FAQ } from "@/components/FAQ";
+import { FinalCTA } from "@/components/FinalCTA";
+import { Footer } from "@/components/Footer";
 
-const TITLE = "Vizzo Digital — Content, Brand & Growth Studio";
+const TITLE = "Vizzo Digital — Custom Software, AI Agents & Automation in Sydney";
 const DESCRIPTION =
-  "Vizzo Digital is a content, brand and growth studio in Sydney. Our new website is on the way.";
+  "Vizzo Digital builds custom software, AI agents and automations for Australian businesses. Work directly with the engineer and start with a fixed-price pilot.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -17,57 +29,76 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: TITLE,
     description: DESCRIPTION,
-    images: [{ url: "/og-default.png", width: 1200, height: 630, alt: SITE.name }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
     description: DESCRIPTION,
-    images: ["/og-default.png"],
+    images: ["/og.png"],
   },
 };
 
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": absoluteUrl("/#business"),
+  name: SITE.name,
+  url: SITE.url,
+  logo: absoluteUrl("/icon-512.png"),
+  image: absoluteUrl("/og.png"),
+  description: DESCRIPTION,
+  email: SITE.contact.email,
+  telephone: SITE.contact.phone,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: SITE.contact.addressLocality,
+    addressRegion: SITE.contact.addressRegion,
+    addressCountry: SITE.contact.addressCountry,
+  },
+  areaServed: { "@type": "Country", name: "Australia" },
+  knowsAbout: [
+    "Custom software development",
+    "AI agents",
+    "Business process automation",
+    "API integrations",
+  ],
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.items.map((it) => ({
+    "@type": "Question",
+    name: it.q,
+    acceptedAnswer: { "@type": "Answer", text: it.a },
+  })),
+};
+
 export default function Home() {
-  const year = new Date().getFullYear();
-
   return (
-    <main className="relative flex min-h-[100svh] flex-col px-6 py-8 sm:px-12 sm:py-12">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_85%_10%,rgba(228,46,255,0.28),transparent_70%),radial-gradient(45%_40%_at_0%_100%,rgba(182,30,204,0.18),transparent_70%)]"
-      />
-
-      <header className="relative z-10 flex items-center justify-between gap-6">
-        <Image src="/mark.png" alt={SITE.name} width={72} height={48} priority />
-        <p className="hidden text-xs uppercase tracking-[0.3em] text-white/50 sm:block">
-          Content · Brand · Growth
-        </p>
-      </header>
-
-      <section className="relative z-10 flex flex-1 flex-col justify-center py-16">
-        <h1 className="font-display text-[clamp(3.5rem,12vw,9rem)] leading-[0.92]">
-          Brands worth
-          <br />
-          <span className="text-vz-primary">following.</span>
-        </h1>
-        <p className="mt-8 max-w-2xl text-lg text-white/70">
-          Our new website is on the way. In the meantime, we&apos;re one email away.
-        </p>
-        <a
-          href={`mailto:${SITE.contact.email}`}
-          className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-neutral-900 transition hover:bg-vz-primary hover:text-white"
-        >
-          {SITE.contact.email}
-          <span aria-hidden>→</span>
-        </a>
-      </section>
-
-      <footer className="relative z-10 flex flex-col gap-1 text-sm text-white/45 sm:flex-row sm:justify-between">
-        <span>
-          © {year} {SITE.name}
-        </span>
-        <span>Sydney, Australia</span>
-      </footer>
-    </main>
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-neutral-900"
+      >
+        Skip to content
+      </a>
+      <div id="top" />
+      <Topbar />
+      <main id="main">
+        <Hero />
+        <Clients />
+        <Problem />
+        <Services />
+        <Work />
+        <Process />
+        <Why />
+        <FAQ />
+        <FinalCTA />
+      </main>
+      <Footer />
+      <JsonLd data={[businessSchema, faqSchema]} />
+    </>
   );
 }

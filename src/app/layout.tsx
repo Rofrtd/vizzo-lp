@@ -22,8 +22,7 @@ export const metadata: Metadata = {
     default: SITE.name,
     template: `%s · ${SITE.shortName}`,
   },
-  description:
-    "Vizzo Digital is a content, brand and growth studio in Sydney. Our new website is on the way.",
+  description: SITE.tagline,
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
@@ -51,10 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-  ],
+  themeColor: "#07060c",
   width: "device-width",
   initialScale: 1,
 };

@@ -2,46 +2,34 @@ export const SITE = {
   name: "Vizzo Digital",
   shortName: "Vizzo",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vizzo.digital",
-  defaultLocale: "en" as const,
-  locales: ["en", "pt"] as const,
+  tagline:
+    "Custom software, AI agents and automations for Australian businesses.",
   brand: {
     primary: "#E42EFF",
-    secondary: "#B61ECC",
-    bg: "#0A0A0A",
-    ink: "#F8FAFC",
+    violet: "#7A3BFF",
+    cyan: "#2BD8FF",
+    bg: "#07060C",
   },
   contact: {
-    phone: "+61451650026",
-    phoneDisplay: "+61 451 650 026",
-    whatsapp: "61451650026",
     email: "hello@vizzo.digital",
-    addressCountry: "AU",
-    addressRegion: "NSW",
+    phone: "+61451650026",
+    phoneDisplay: "0451 650 026",
     addressLocality: "Sydney",
-  },
-  social: {
-    instagram: "https://www.instagram.com/vizzo.digital",
-    linkedin: "https://www.linkedin.com/company/vizzo-digital",
-    facebook: "https://www.facebook.com/vizzo.digital",
+    addressRegion: "NSW",
+    addressCountry: "AU",
   },
   legal: {
-    abn: "",
+    abn: "18 980 106 683",
   },
 } as const;
 
-export type Locale = (typeof SITE.locales)[number];
-
-export function isLocale(value: string): value is Locale {
-  return (SITE.locales as readonly string[]).includes(value);
-}
+export const MAILTO = `mailto:${SITE.contact.email}?subject=${encodeURIComponent(
+  "Intro call with Vizzo Digital",
+)}`;
+export const TEL = `tel:${SITE.contact.phone}`;
 
 export function absoluteUrl(path = "/"): string {
   const base = SITE.url.replace(/\/$/, "");
   const p = path.startsWith("/") ? path : `/${path}`;
   return `${base}${p}`;
-}
-
-export function localePath(locale: Locale, path = ""): string {
-  const clean = path.replace(/^\/+/, "");
-  return clean ? `/${locale}/${clean}` : `/${locale}`;
 }

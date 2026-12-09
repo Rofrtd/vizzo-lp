@@ -5,11 +5,10 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE.name,
     short_name: SITE.shortName,
-    description:
-      "Branding, websites, lead generation and AI automation for premium operators.",
+    description: SITE.tagline,
     start_url: "/",
     display: "standalone",
-    background_color: "#fafaf9",
+    background_color: SITE.brand.bg,
     theme_color: SITE.brand.primary,
     icons: [
       {
